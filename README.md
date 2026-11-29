@@ -1,39 +1,60 @@
-# kNN from Scratch: What Breaks k-Nearest Neighbours?
+# kNN from Scratch: Predicting Car Fuel Efficiency
 
-A NumPy implementation of k-nearest neighbours (classification and regression), used to show with numbers
-**when and why kNN fails**: unscaled features, a badly chosen k, the wrong distance metric, and too many dimensions.
+A NumPy/Python implementation of k-nearest neighbours (classification and regression), built from scratch and applied to
+a mechanical-engineering question: **how well can engine specifications predict a car's fuel efficiency (mpg)?**
 
 > Status: in progress (started 2026-11-27). Results below are filled in as each experiment is finished.
 
-## What is in this repo
-| File | Purpose |
+## Data
+`data/auto_mpg.csv`: 392 cars (1970–1982), from the UCI Auto MPG dataset (rows with missing mpg or horsepower removed).
+
+| Column | Meaning |
 |---|---|
-| `knn.py` | `KNNClassifier` and `KNNRegressor`, vectorised NumPy, no loops over samples |
-| `notebook.ipynb` | The experiments and plots |
-| `requirements.txt` | Dependencies |
+| mpg | Fuel efficiency (miles per gallon), the target |
+| cylinders | Number of engine cylinders |
+| displacement | Engine displacement (cubic inches) |
+| horsepower | Engine power |
+| weight | Car weight (lb) |
+| acceleration | Time from 0 to 60 mph (seconds) |
+| year, origin, name | Model year, region (USA/Europe/Japan), car name (not used as features) |
+
+## Tasks
+1. **Classification:** is a car efficient (mpg above the median) or not?
+2. **Regression:** predict the mpg value.
 
 ## Experiments
-1. **Feature scaling:** breast cancer data (30 features), raw vs standardised (scaler fitted on train only).
-2. **Choice of k:** k = 1..30 chosen on a validation split; the test set is used once.
-3. **Distance metric:** L1 vs L2 vs cosine.
-4. **Curse of dimensionality:** pairwise distance distribution for d = 2, 10, 100, 1000.
-5. **kNN regression:** noisy 2·sin(x), k = 1, 10, 100.
+1. Baseline: always predict the majority class / the average mpg
+2. Choice of k on a validation set (the test set is used once)
+3. Feature scaling: raw vs standardised features
+4. Optional: L1 vs L2 distance, random extra features
 
 ## Results (TBD)
 | Experiment | Setting | Result |
 |---|---|---|
-| Baseline | Majority class | TBD % test accuracy |
-| Scaling | Raw features | TBD % |
-| Scaling | Standardised | TBD % |
-| Best k (validation) | k = TBD | TBD % test accuracy |
-| Matches scikit-learn | `KNeighborsClassifier` on the same split | TBD (same predictions: yes/no) |
+| Baseline | Mean mpg predictor | MAE TBD mpg |
+| Classification | k = TBD | TBD % accuracy |
+| Regression | k = TBD | MAE TBD mpg |
+| Scaling | Raw / standardised | TBD / TBD |
+| Matches scikit-learn | Same predictions | TBD |
 
-## Key takeaways (TBD, write after the experiments)
-- ...
+## Files
+| File | Purpose |
+|---|---|
+| `knn.py` | `KNNClassifier` (and `KNNRegressor` later) |
+| `notebook.ipynb` | Experiments and plots |
+| `data/auto_mpg.csv` | The dataset |
+| `requirements.txt` | Dependencies |
 
 ## Differences from the course notebook
-This project started from the Sharif ML (CE 40477) kNN notebook. Changes: k is selected on a validation set (the course
-notebook sweeps k on the test set), distances are vectorised, and the experiments above are added.
+Started from the Sharif ML (CE 40477) kNN notebook. Changes: k is selected on a validation set (the course notebook
+sweeps k on the test set), a real engineering dataset instead of synthetic points, and a baseline and scikit-learn comparison.
+
+## How to run
+```bash
+pip install -r requirements.txt
+jupyter notebook notebook.ipynb
+```
+In Colab: `!git clone https://github.com/HatamiM12/knn-from-scratch.git` then `%cd knn-from-scratch`.
 
 ## How to run
 ```bash
