@@ -11,7 +11,7 @@ class KNNClassifier:
     def predict_one(self, x):
         distances = []
         for p in self.X_train:
-            d = math.sqrt((p[0] - x[0])**2 + (p[1] - x[1])**2)
+            d = math.sqrt(sum((a - b)**2 for a, b in zip(p, x)))
             distances.append(d)
 
         pairs = sorted(zip(distances, self.y_train))
