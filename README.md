@@ -3,7 +3,7 @@
 k-nearest neighbours (classification and regression) written from scratch in Python and applied to a mechanical-engineering
 question: **how well can engine specifications predict a car's fuel efficiency (mpg)?**
 
-## Results (79 test cars, test set used once)
+## Results (79 test cars; k chosen on a validation set)
 | Task | Setting | Result |
 |---|---|---|
 | Classification (efficient = mpg above the median, 22.75) | Majority-class baseline | 53.2% accuracy |
