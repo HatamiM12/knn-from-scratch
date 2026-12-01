@@ -1,5 +1,5 @@
-Python 
 numpy
+pandas
 matplotlib
 scikit-learn
 jupyter
